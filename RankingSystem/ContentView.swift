@@ -1,24 +1,25 @@
-//
-//  ContentView.swift
-//  RankingSystem
-//
-//  Created by Chaitanya on 2/15/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @State private var viewModel: FeedViewModel
+    private let analyticsService: DefaultAnalyticsService
+
+    init(appModel: AppModel) {
+        self.analyticsService = appModel.analyticsService
+        _viewModel = State(
+            initialValue: FeedViewModel(
+                repository: appModel.contentRepository,
+                rankingService: appModel.rankingService,
+                analyticsService: appModel.analyticsService
+            )
+        )
+    }
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        FeedView(viewModel: viewModel, analyticsService: analyticsService)
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(appModel: AppModel())
 }
